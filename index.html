@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shaik Shameem, B.Tech CSE student and aspiring developer.">
+  <title>Shaik Shameem | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #071426; --panel: #0d2038; --panel2: #102944;
+      --text: #edf5ff; --muted: #a9bdd3; --accent: #59b8ff;
+      --accent2: #8b9dff; --line: rgba(174,207,240,.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(circle at 80% 0%, #14365a 0, transparent 34%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(7,20,38,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { padding: 92px 0 78px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); max-width: 650px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: linear-gradient(120deg, #2999e8, #6478ee); border: 0; color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .profile-card { background: linear-gradient(150deg, rgba(89,184,255,.16), rgba(139,157,255,.08)); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.22); }
+    .monogram { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 28px; font-size: 2.2rem; font-weight: 900; color: white; background: linear-gradient(135deg, #258bd2, #6b72df); margin-bottom: 20px; }
+    .profile-card p { color: var(--muted); margin: 5px 0; }
+    section { padding: 60px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 28px; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 7px; letter-spacing: -.7px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid, .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: rgba(13,32,56,.88); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .card h3 { margin: 0 0 10px; font-size: 1.18rem; }
+    .card p, .card li { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .tag { padding: 6px 11px; background: rgba(89,184,255,.1); color: #c6e7ff; border: 1px solid rgba(89,184,255,.2); border-radius: 999px; font-size: .86rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { padding: 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+    .skill strong { display: block; margin-bottom: 3px; }
+    .skill span { color: var(--muted); font-size: .9rem; }
+    .project-card { display: flex; flex-direction: column; min-height: 100%; }
+    .project-label { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .project-card ul { padding-left: 19px; margin: 8px 0 16px; }
+    .project-card .tags { margin-top: auto; }
+    .edu { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .edu p { margin: 5px 0; color: var(--muted); }
+    .availability { color: #b9e8ff; font-weight: 700; }
+    .contact-box { display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+    footer { padding: 25px 0 35px; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 65px 0 55px; }
+      .profile-card { max-width: 420px; }
+      .navlinks { gap: 12px; font-size: .82rem; flex-wrap: wrap; justify-content: flex-end; }
+      .about-grid, .project-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .edu { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      nav { align-items: flex-start; padding: 14px 0; flex-direction: column; }
+      .navlinks { justify-content: flex-start; }
+      .skill-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">SHAIK<span>.</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">B.Tech CSE Student · Aspiring Developer</div>
+      <h1>Hi, I'm <span>Shaik Shameem.</span></h1>
+      <p class="lead">I’m a first-year Computer Science Engineering student interested in Python, web technologies and practical problem-solving. I’m building my skills through projects and looking for suitable remote part-time opportunities.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my projects</a>
+        <a class="btn" href="mailto:shaikshamim2008@gmail.com">Contact me</a>
+        <a class="btn" href="Shaik_Shameem_Professional_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="monogram">SS</div>
+      <h3>Shaik Shameem</h3>
+      <p>Computer Science & Engineering</p>
+      <p>Proddatur, Andhra Pradesh, India</p>
+      <p class="availability">Open to suitable remote part-time roles</p>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><h2>About Me</h2><p>A little about my learning journey.</p></div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Who I am</h3>
+          <p>I’m currently pursuing B.Tech in Computer Science and Engineering at GITAMW. I have basic knowledge of Python, experience with data entry and MS Excel, and familiarity with HTML, CSS and JavaScript.</p>
+        </div>
+        <div class="card">
+          <h3>What I’m looking for</h3>
+          <p>I’m interested in opportunities where I can apply my current skills, learn from practical work and grow alongside my studies.</p>
+          <div class="tags"><span class="tag">Remote</span><span class="tag">Part-time</span><span class="tag">3–4 hours/day</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><h2>Technical Skills</h2><p>My current skills and tools.</p></div>
+      <div class="skill-grid">
+        <div class="skill"><strong>Python</strong><span>Basic</span></div>
+        <div class="skill"><strong>HTML</strong><span>Web structure</span></div>
+        <div class="skill"><strong>CSS</strong><span>Web styling</span></div>
+        <div class="skill"><strong>JavaScript</strong><span>Web scripting</span></div>
+        <div class="skill"><strong>MS Excel</strong><span>Spreadsheet basics</span></div>
+        <div class="skill"><strong>Data Entry</strong><span>Data organisation</span></div>
+        <div class="skill"><strong>Computer Skills</strong><span>Basic computer operations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><h2>Featured Projects</h2><p>Projects I have independently developed.</p></div>
+      <div class="project-grid">
+        <article class="card project-card">
+          <div class="project-label">Food & Nutrition Website</div>
+          <h3>FERSHPLAT</h3>
+          <p>A recipe discovery website designed to help users find dishes using ingredients they already have at home.</p>
+          <ul>
+            <li>Lets users select available ingredients.</li>
+            <li>Suggests recipes based on selected ingredients.</li>
+            <li>Provides recipe information and nutrition details such as proteins, fats and other nutrients.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+        <article class="card project-card">
+          <div class="project-label">Industrial Safety Monitoring</div>
+          <h3>SENTINEL</h3>
+          <p>A device-based industrial safety monitoring project intended to help identify potentially unsafe factory machine operating conditions.</p>
+          <ul>
+            <li>Monitors machine heat and temperature.</li>
+            <li>Tracks machine running speed.</li>
+            <li>Analyses operating conditions to help identify potential safety risks and support early awareness of abnormal conditions.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+      </div>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:14px">Project descriptions reflect the information currently provided. Add repository links, screenshots or a technical implementation summary when available.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><h2>Education</h2><p>My academic background.</p></div>
+      <div class="card edu">
+        <div><h3>Bachelor of Technology (B.Tech)</h3><p>Computer Science and Engineering (CSE)</p><p>GITAMW</p></div>
+        <div><span class="tag">1st Year · Currently pursuing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box card">
+        <div><div class="eyebrow">Get in touch</div><h2>Let’s connect.</h2><p style="color:var(--muted);margin-bottom:0">For suitable remote part-time opportunities or project discussions, feel free to email me.</p><p><strong>Email:</strong> <a style="color:var(--accent)" href="mailto:shaikshamim2008@gmail.com">shaikshamim2008@gmail.com</a></p></div>
+        <a class="btn primary" href="mailto:shaikshamim2008@gmail.com">Send an email</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Shaik Shameem · Personal Portfolio</div></footer>
+</body>
+</html>
